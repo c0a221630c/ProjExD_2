@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 
@@ -12,6 +13,28 @@ DELTA = {
     pg.K_RIGHT: (+5, 0),
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+def gameover(screen: pg.Surface) -> None:#ゲームオーバー画面
+    go = pg.Surface(screen.get_size())
+    pg.draw.rect(go,(0,0,0),go.get_rect())#go.get_rect()は画面全体を取得する
+    go.set_alpha(250)
+    moji = pg.font.Font(None,50)
+    text = moji.render("GameOver",True,(255,255,255))#真ん中にgameoverを出す
+    text_rect = text.get_rect()
+    text_rect.center = go.get_rect().center#画面の中央に合わせる
+    go.blit(text, text_rect)
+    k = pg.image.load("fig/9.png")#横にこうかとんの画像を出す
+    # 左側
+    go.blit(k, (text_rect.left - 100, text_rect.centery - k.get_height() // 2))
+
+    # 右側
+    go.blit(k, (text_rect.right + 20, text_rect.centery - k.get_height() // 2))
+    screen.blit(go,(0,0))
+    pg.display.update()
+    time.sleep(5)
+
+#def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+
 
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
@@ -39,7 +62,7 @@ def main():
     bb_rct = bb_img.get_rect()  # 爆弾Rectの取得
     bb_rct.centerx = random.randint(0, WIDTH)  # 爆弾の初期横座標
     bb_rct.centery = random.randint(0, HEIGHT)  # 爆弾の初期縦座標
-    vx, vy = +12, +21  # 爆弾の速度
+    vx, vy = +5, -5  # 爆弾の速度
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -48,6 +71,7 @@ def main():
                 return
 
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)
             print("終わり")
             return
         screen.blit(bg_img, [0, 0]) 
