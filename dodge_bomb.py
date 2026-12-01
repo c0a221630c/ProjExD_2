@@ -14,6 +14,7 @@ DELTA = {
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+
 def gameover(screen: pg.Surface) -> None:#ゲームオーバー画面
     go = pg.Surface(screen.get_size())
     pg.draw.rect(go,(0,0,0),go.get_rect())#go.get_rect()は画面全体を取得する
@@ -32,6 +33,7 @@ def gameover(screen: pg.Surface) -> None:#ゲームオーバー画面
     screen.blit(go,(0,0))
     pg.display.update()
     time.sleep(5)
+
 
 #def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 
